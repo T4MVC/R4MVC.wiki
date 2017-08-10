@@ -14,7 +14,7 @@ The code in those generated files enable a whole range of scenarios, all relatin
 
 One key concept to understand about R4MVC is that it is just a thin layer over MVC. e.g. while it provides strong typing, in the end it's just putting values in a dictionary, and using standard MVC to generate the routes.
 
-One thing I often suggest when people have questions is to first figure out how they would do things without R4MVC. If you have no idea how it would work, or think it may not be possible at all, then you are probably expecting too much of T4MVC! Generally, it will not do anything that MVC does not support.
+One thing I often suggest when people have questions is to first figure out how they would do things without R4MVC. If you have no idea how it would work, or think it may not be possible at all, then you are probably expecting too much of R4MVC! Generally, it will not do anything that MVC does not support.
 
 ### 1.2 Usage
 
@@ -32,7 +32,7 @@ Note: a lot of the examples given below are based on the [Nerd Dinner](http://ne
 
 ### 2.1 Using View Name constants
 
-Any time you would use a literal string to refer to a view, T4MVC gives you a strongly typed alternative. e.g. suppose you have this code in a view:
+Any time you would use a literal string to refer to a view, R4MVC gives you a strongly typed alternative. e.g. suppose you have this code in a view:
 
 ```c#
 @Html.Partial("DinnerForm")
@@ -67,7 +67,7 @@ Traditional "Magic String" Non-Qualified view:
 return View("Index");
 ```
 
-T4MVC Non-Qualified view:
+R4MVC Non-Qualified view:
 
 ```c#
 return View(Views.ViewNames.Index);
@@ -135,7 +135,7 @@ As an alternative for adding multiple values, you can write:
 RedirectToAction(MVC.Home.MyAction().AddRouteValues(Request.QueryString));
 ```
 
-Note that in some cases, you may want to omit the action method parameters from the route, possibly because they are meant to come from form data and not from the URL. For those cases, you can always use the parameter-less override that T4MVC generates (that part is not new), e.g.
+Note that in some cases, you may want to omit the action method parameters from the route, possibly because they are meant to come from form data and not from the URL. For those cases, you can always use the parameter-less override that R4MVC generates (that part is not new), e.g.
 
 ```c#
 Html.ActionLink("Dinner Details", MVC.Dinners.Details()
@@ -151,7 +151,7 @@ Html.ActionLink("Dinner Details", MVC.Dinners.Details()
 
 This adds to the existing set of AddRouteValue/AddRouteValues fluent APIs to make it easier to deal with all kind different situations.
 
-The nice thing about this fluent approach is that it doesn't require adding overloads to all the R4MVC helpers (e.g. Html.ActionLink is this case) to take in the extra route values. Instead, it automatically applies to any method that uses the T4MVC pattern.
+The nice thing about this fluent approach is that it doesn't require adding overloads to all the R4MVC helpers (e.g. Html.ActionLink is this case) to take in the extra route values. Instead, it automatically applies to any method that uses the R4MVC pattern.
 
 The general pattern of making a pseudo-call to a controller action is used is many places in R4MVC:
 
@@ -212,7 +212,7 @@ var myUrl=<%= Url.JavaScriptReplacableUrl(MVC.Dinners.Display())%>
 var myFinalUrl=myUrl.replace("{dinnerId}", dinnerId);   //this will have whatever route shape you defined in routing table!
 ```
 
-Note you can use the parameter name constants from T4MVC (and that will give you compile time checking for parameter name changes:
+Note you can use the parameter name constants from R4MVC (and that will give you compile time checking for parameter name changes:
 
 ```c#
 var myFinalUrl=myUrl.replace("{"+MVC.Dinners.DisplayParams.dinnerId+"}", dinnerId);   //this will have whatever route shape you defined 
@@ -348,7 +348,7 @@ MVC.Home.MyActionParams.foo
 
 ### 2.4. Strongly typed links to script files and static resources
 
-T4MVC generates static helpers for your content files and script files. So instead of writing:
+R4MVC generates static helpers for your content files and script files. So instead of writing:
 
 ```c#
 <img src="/Content/nerd.jpg" />
@@ -380,7 +380,7 @@ Another benefit is that you get a more versatile reference. When you write src="
 
 <!--Minified javascript files are alternate version of the files that makes them as small as possible, but using various strategies like removing white space. e.g. in an MVC application's Scripts folder, you'll typically see both jquery-1.3.2.js and jquery-1.3.2.min.js. Usually, you want to use the minified version at deployment time (to make your site load faster), but the regular version at development time, so you can more easily debug into it.
 
-T4MVC makes it automatic to use one vs. the other depending on the context. e.g. suppose you have:
+R4MVC makes it automatic to use one vs. the other depending on the context. e.g. suppose you have:
 
 ```c#
 <script src="@Links.Scripts.jquery_1_2_6_js" type="text/javascript"></script>
@@ -397,7 +397,7 @@ public static bool IsProduction() {
 
 But you can easily change this logic if you have a different way of determining "production".-->
 
-### 2.5 Using T4MVC with "Areas"
+### 2.5 Using R4MVC with "Areas"
 
 One of MVC 2's major new features is the support for breaking up a large application into "Areas". This works by following a structure that looks like:
 
@@ -411,7 +411,7 @@ One of MVC 2's major new features is the support for breaking up a large applica
                 - Wiki
                     - Index.cshtml
 
-T4MVC automatically works with your areas and makes them available in its object model. Here is an example:
+R4MVC automatically works with your areas and makes them available in its object model. Here is an example:
 
 Before:
 ```c#
@@ -430,7 +430,7 @@ After:
 <a mvc-action="MVC.NerdDinner.Wiki.Index()">Wiki</a>
 ```
 
-Notice how we refered to the controller as MVC.**NerdDinner**.Wiki. Note that if you happen to have a top level controller with the same name as the area, this naming pattern would cause a conflict. In that case, T4MVC appends 'Area' at the end of the area name to avoid the conflict. e.g. If you have both a Home area and a Home controller (top level), you would use MVC.Home**Area**.Hello to refer to the area.
+Notice how we refered to the controller as MVC.**NerdDinner**.Wiki. Note that if you happen to have a top level controller with the same name as the area, this naming pattern would cause a conflict. In that case, R4MVC appends 'Area' at the end of the area name to avoid the conflict. e.g. If you have both a Home area and a Home controller (top level), you would use MVC.Home**Area**.Hello to refer to the area.
 
 Optionally, if you set IncludeAreasToken to true in the settings.xml file, the naming scheme becomes:
 
@@ -517,7 +517,7 @@ If only certain areas follow this convention, you can specify them with separate
 </FeatureFolderAreas>
 ```
 
-Since T4MVC by default creates entries for every file within a Views-folder you have to exclude ".cs"-files. Otherwise you would also get a "Views"-entry for your controller or other classes within the folder. This file extension has been added to the settings file in v3.9.0! If it's not present in your project, you can add it as follows:
+Since R4MVC by default creates entries for every file within a Views-folder you have to exclude ".cs"-files. Otherwise you would also get a "Views"-entry for your controller or other classes within the folder. This file extension has been added to the settings file in v3.9.0! If it's not present in your project, you can add it as follows:
 
 ```c#
 <ExcludedViewExtensions>
@@ -532,7 +532,7 @@ When you download R4MVC, you not only get the main R4MVC tools, but you also get
 
 ### 3.1 Using Model 'unbinders' (to be implemented)
 
-<!--By default T4MVC basically performs a .ToString() operation when adding objects to URLs (route values). It works great for value types and strings, but usually fails at complex objects. Model unbinders let you inject your custom logic into the process of serializing model to URL parameters. Say, you have the following action:
+<!--By default R4MVC basically performs a .ToString() operation when adding objects to URLs (route values). It works great for value types and strings, but usually fails at complex objects. Model unbinders let you inject your custom logic into the process of serializing model to URL parameters. Say, you have the following action:
 
 ```c#
 public ActionResult Profile(User user) {}
@@ -542,7 +542,7 @@ public class User {
 }
 ```
 
-Here's the typical result of generating an URL for that action with T4MVC:
+Here's the typical result of generating an URL for that action with R4MVC:
 
 ```c#
 @Url.Action(MVC.Home.Profile(new User {Id = 1})); // -> /Home/Profile?user=Mvc.HomeController.User
@@ -561,7 +561,7 @@ public class UserUnbinder : IModelUnbinder<User>
 }
 ```
 
-and then inject it to T4MVC in Application_Start: 
+and then inject it to R4MVC in Application_Start: 
 
 ```c#
 ModelUnbinderHelpers.ModelUnbinders.Add(new UserUnbinder());
@@ -573,7 +573,7 @@ After that you'll get exactly what described above:
 @Url.Action(MVC.Home.Profile(new User {Id = 1})); // -> /Home/Profile?user=1
 ```
 
-If you want T4MVC to serialize all the properties of the certain type to url parameters, built-in PropertiesUnbinder could help you do this:
+If you want R4MVC to serialize all the properties of the certain type to url parameters, built-in PropertiesUnbinder could help you do this:
 
 ```c#
 ModelUnbinderHelpers.ModelUnbinders.Add(typeof(User), new PropertiesUnbinder());
@@ -585,7 +585,7 @@ In this case you'll get:
 @Url.Action(MVC.Home.Profile(new User {Id = 1, Login = "test" })); // -> /Home/Profile?user.Id=1&user.Login=test
 ```
 
-which will gently suit the default MVC model binder. T4MVC searches for unbinders through the base types and interfaces that the object implements.-->
+which will gently suit the default MVC model binder. R4MVC searches for unbinders through the base types and interfaces that the object implements.-->
 
 ### 3.2 Json Settings File
 
@@ -638,7 +638,7 @@ By default, R4MVC uses the Roslyn compiler to determine which controller it need
 #### Use GenerateParamsAsConstantsForActionMethods to generate constants instead of static classes for parameter names. This lets you use them in attributes.
 
 ```js
-// When true the parameter name class will be generated as constants (allowing use in attributes).  This is the suggested way to do this.  However, if you used T4MVC Params before and referenced them outside the controller, your references will need to change from MVC.User.MyActionParams   to MVC.UserController.MyActionParams.
+// When true the parameter name class will be generated as constants (allowing use in attributes).  This is the suggested way to do this.  However, if you used R4MVC Params before and referenced them outside the controller, your references will need to change from MVC.User.MyActionParams   to MVC.UserController.MyActionParams.
 "GenerateParamsAsConstantsForActionMethods": true
 ```
 
