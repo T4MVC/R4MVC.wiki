@@ -6,7 +6,7 @@ R4MVC is a Roslyn code generator for ASP.NET MVC Core apps that creates strongly
 
 R4MVC runs in Visual Studio 2017, and supports ASP.NET Core MVC 1 (v2 support in progress)
 
-To use it, simply install the R4Mvc and R4Mvc.Tools package using NuGet. It will add the necessary tooling to your project, which will be invoked on install. You will instantly see a number of files get created in your project.
+To use it, simply install the `R4Mvc` and `R4Mvc.Tools` package using NuGet. It will add the necessary tooling to your project, which will be invoked on install. You will instantly see a number of files get created in your project.
 
 The code in those generated files enable a whole range of scenarios, all relating to replacing unwanted literal strings with a strongly typed alternative. The documentation below gives a complete list of those scenarios.
 
