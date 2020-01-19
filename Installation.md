@@ -11,10 +11,10 @@ If you're working on collaborative projects, and want all other developers to be
 ### Local Install
 To install the cli tool in a specific path, you'll have to run the following command:
 ```bash
-dotnet tool install --tool-path 'path-in-your-repo' r4mvc.tools.cli
+dotnet tool install --tool-path 'path-in-your-repo' r4mvc.tools.cli --version {version-number}
 ```
 
-If you're trying to install a prerelease version of the tool, you will also have to pass the `--version {version-number}` atribute
+If you're trying to install a prerelease version of the tool, you will also have to pass the `--version {version-number}` attribute. Since R4Mvc is currently in alpha builds, you **have** to specify a version number every time you install or update it
 
 Once installed, and having navigated to your asp.net project's directory, you can invoke it by calling:
 ```bash
